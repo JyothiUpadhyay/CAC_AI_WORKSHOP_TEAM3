@@ -1,0 +1,36 @@
+ CALL FUNCTION 'TSE_CHECK_MANDT' 
+            DESTINATION system_data-rfcdes
+            EXPORTING
+              sysdata               = system_data
+              iv_glt                = ' '
+              iv_smode              = '1'
+            IMPORTING
+              es_sysinfo            = sysinfo
+              ev_rc                 = rc
+            TABLES
+              it_checks_h           = <fs_adapted_checks_h>[]
+              it_checks_values      = checks_values
+              it_check_list         = <fs_adapted_check_list>[]
+              it_sast_systems       = sast_systems
+              it_ocwbnthead         = ocwbnthead
+              it_ocwbntfixe         = ocwbntfixe
+              it_ocwbntstxt         = ocwbntstxt
+              it_ocwbntvali         = ocwbntvali
+              et_check_list         = check_list_out
+              et_risk_log           = risk_log
+              tp_cc_gen_cus         = cc_gen_cus
+              tp_cc_gen_cut         = cc_gen_cut
+              tp_cc_gen_cuc         = cc_gen_cuc
+              tp_cc_gen_cct         = cc_gen_cct
+              tp_cc_gen_rxc         = cc_gen_rxc
+              tp_cc_gen_rxp         = cc_gen_rxp
+              tp_cc_gen_sta         = cc_gen_sta
+            EXCEPTIONS
+              system_failure        = 1 MESSAGE lv_mess
+              communication_failure = 2 MESSAGE lv_mess
+              error                 = 3
+              authority_error       = 4
+              OTHERS                = 5.
+          IF rc <> 0.
+            EXIT.
+          ENDIF.
