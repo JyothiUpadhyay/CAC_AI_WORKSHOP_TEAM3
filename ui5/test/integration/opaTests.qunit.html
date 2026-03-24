@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>OPA5 Integration Tests – Open Orders</title>
+    <script id="sap-ui-bootstrap"
+        src="../../../../webapp/resources/sap-ui-core.js"
+        data-sap-ui-resourceroots='{
+            "com.workshop.team3.openorders": "../../../../webapp"
+        }'
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true">
+    </script>
+    <link rel="stylesheet" href="../../../../webapp/resources/sap/ui/thirdparty/qunit-2.css">
+    <script src="../../../../webapp/resources/sap/ui/thirdparty/qunit-2.js"></script>
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            sap.ui.require([
+                "sap/ui/test/Opa5",
+                "com/workshop/team3/openorders/test/integration/MainJourney"
+            ], function (Opa5) {
+                Opa5.extendConfig({
+                    appParams: { "sap-ui-animation": false },
+                    timeout: 60,
+                    viewNamespace: "com.workshop.team3.openorders.view."
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
+    <div id="sapUiBody"></div>
+</body>
+</html>

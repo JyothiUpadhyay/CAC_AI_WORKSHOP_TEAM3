@@ -1,0 +1,20 @@
+{
+  "name": "com.workshop.team3.openorders",
+  "version": "1.0.0",
+  "description": "SAP UI5 Open Orders application – CAC AI Workshop Team 3",
+  "scripts": {
+    "start": "ui5 serve --open index.html",
+    "build": "ui5 build --clean-dest",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "wdio run wdio.unit.conf.js",
+    "test:integration": "wdio run wdio.integration.conf.js",
+    "lint": "eslint webapp"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.0.0",
+    "@wdio/cli": "^8.0.0",
+    "@wdio/local-runner": "^8.0.0",
+    "@wdio/mocha-framework": "^8.0.0",
+    "eslint": "^8.0.0"
+  }
+}
