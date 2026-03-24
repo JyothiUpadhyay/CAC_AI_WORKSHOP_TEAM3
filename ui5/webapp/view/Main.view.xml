@@ -1,0 +1,118 @@
+<mvc:View
+    controllerName="com.workshop.team3.openorders.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true">
+
+    <Page
+        id="mainPage"
+        title="{i18n>mainTitle}"
+        showNavButton="false">
+
+        <subHeader>
+            <Bar>
+                <contentLeft>
+                    <SearchField
+                        id="orderSearch"
+                        placeholder="{i18n>searchPlaceholder}"
+                        search=".onSearch"
+                        width="300px"/>
+                </contentLeft>
+                <contentRight>
+                    <Select
+                        id="ageBucketFilter"
+                        items="{
+                            path: '/AgeBuckets',
+                            templateShareable: false
+                        }"
+                        change=".onFilterByAgeBucket">
+                        <core:Item
+                            xmlns:core="sap.ui.core"
+                            key="{key}"
+                            text="{text}"/>
+                    </Select>
+                    <Button
+                        id="refreshButton"
+                        icon="sap-icon://refresh"
+                        tooltip="{i18n>refreshTooltip}"
+                        press=".onRefresh"/>
+                </contentRight>
+            </Bar>
+        </subHeader>
+
+        <content>
+            <Table
+                id="ordersTable"
+                items="{
+                    path: '/Orders',
+                    sorter: {
+                        path: 'AgeDays',
+                        descending: true
+                    }
+                }"
+                noDataText="{i18n>noOrdersText}"
+                growing="true"
+                growingThreshold="20"
+                mode="SingleSelectMaster"
+                selectionChange=".onOrderSelect">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title id="tableTitle" text="{i18n>ordersTableTitle}"/>
+                        <ToolbarSpacer/>
+                        <ObjectStatus
+                            id="orderCount"
+                            text="{
+                                parts: [{path: 'view>/orderCount'}],
+                                formatter: '.formatOrderCount'
+                            }"/>
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="{i18n>colOrderId}"/></Column>
+                    <Column><Text text="{i18n>colCustomer}"/></Column>
+                    <Column><Text text="{i18n>colCustomerName}"/></Column>
+                    <Column><Text text="{i18n>colOrderDate}"/></Column>
+                    <Column hAlign="End"><Text text="{i18n>colAmount}"/></Column>
+                    <Column><Text text="{i18n>colAgeBucket}"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                        id="orderRow"
+                        type="Navigation"
+                        press=".onOrderSelect">
+                        <cells>
+                            <ObjectIdentifier
+                                title="{OrderId}"
+                                titleActive="true"
+                                titlePress=".onOrderSelect"/>
+                            <Text text="{Customer}"/>
+                            <Text text="{CustomerName}"/>
+                            <Text text="{
+                                path: 'OrderDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: { style: 'medium' }
+                            }"/>
+                            <ObjectNumber
+                                number="{Amount}"
+                                unit="{Currency}"
+                                state="{
+                                    path: 'AgeDays',
+                                    formatter: '.formatAgeDaysState'
+                                }"/>
+                            <ObjectStatus
+                                text="{AgeBucket}"
+                                state="{
+                                    path: 'AgeDays',
+                                    formatter: '.formatAgeDaysState'
+                                }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,29 @@
+# Node / UI5 tooling
+node_modules/
+dist/
+.npmrc
+
+# SAP UI5 build artifacts
+webapp/Component-preload.js
+webapp/resources/
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Coverage reports
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.bak
